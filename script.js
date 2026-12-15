@@ -43,8 +43,13 @@
   }
 
   var alias = document.querySelector("[data-copy-alias]");
+  var gifts = document.querySelector(".gifts-modal");
+  var giftsStatus = gifts.querySelector(".location-modal__status");
+  document.querySelector("[data-open-gifts]").addEventListener("click", function () { giftsStatus.textContent = ""; gifts.showModal(); });
+  gifts.querySelector("[data-close-gifts]").addEventListener("click", function () { gifts.close(); });
+  gifts.addEventListener("click", function (e) { if (e.target === gifts) gifts.close(); });
   alias.addEventListener("click", function () {
-    copy(alias.getAttribute("data-copy-alias"), function (ok) { say(ok ? "¡Alias copiado!" : "No se pudo copiar. Mantené apretado el alias."); }, document.body);
+    copy(alias.getAttribute("data-copy-alias"), function (ok) { giftsStatus.textContent = ok ? "¡Alias copiado!" : "No se pudo copiar. Mantené apretado el alias."; }, gifts);
   });
 
   // Botones que todavía no tienen link: avisan en vez de no hacer nada
@@ -54,7 +59,7 @@
     a.addEventListener("keydown", function (e) { if (e.key === "Enter") run(e); });
   });
 
-  var modal = document.querySelector(".location-modal");
+  var modal = document.querySelector(".location-modal:not(.gifts-modal)");
   var status = modal.querySelector(".location-modal__status");
   var maps = modal.querySelector(".location-modal__actions a").href;
   document.querySelector("[data-open-location]").addEventListener("click", function () { status.textContent = ""; modal.showModal(); });

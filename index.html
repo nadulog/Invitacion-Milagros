@@ -131,12 +131,7 @@
         <h2 class="title">REGALOS</h2>
         <p>Tu presencia es mi mejor regalo. Si querés hacerme uno, te dejo mis datos.</p>
       </div>
-      <div class="gifts__data">
-        <p class="gifts__label">ALIAS</p>
-        <p class="gifts__alias">milagros.gw</p>
-        <p class="gifts__owner">A nombre de Milagros Gómez</p>
-        <button class="btn btn--solid" type="button" data-copy-alias="milagros.gw">COPIAR ALIAS</button>
-      </div>
+      <button class="btn btn--solid gifts__btn" type="button" data-open-gifts>VER DATOS</button>
     </section>
 
     <!-- 8. Música -->
@@ -201,6 +196,21 @@
       <a href="https://www.waze.com/ul?ll=-34.407639,-58.8558502&amp;navigate=yes" target="_blank" rel="noopener noreferrer">ABRIR EN WAZE</a>
       <button type="button" data-copy-location>COPIAR UBICACIÓN</button>
     </div>
+    <span class="location-modal__status" aria-live="polite"></span>
+  </dialog>
+
+  <!-- Datos para el regalo -->
+  <dialog class="location-modal gifts-modal" aria-labelledby="gifts-modal-title">
+    <button class="location-modal__close" type="button" data-close-gifts aria-label="Cerrar">&times;</button>
+    <p class="location-modal__eyebrow">DATOS PARA TRANSFERENCIA</p>
+    <h2 id="gifts-modal-title">Regalos</h2>
+    <div class="location-modal__divider" aria-hidden="true"><span></span></div>
+    <dl class="gifts-modal__data">
+      <div><dt>Alias</dt><dd class="gifts-modal__alias">milagros.gw</dd></div>
+      <div><dt>Titular</dt><dd>Milagros Gómez</dd></div>
+      <div><dt>Entidad</dt><dd>Banco Santander</dd></div>
+    </dl>
+    <button class="btn btn--solid" type="button" data-copy-alias="milagros.gw">COPIAR ALIAS</button>
     <span class="location-modal__status" aria-live="polite"></span>
   </dialog>
 
